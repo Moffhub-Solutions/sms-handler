@@ -98,7 +98,7 @@ class SmsHandlerServiceProvider extends ServiceProvider
     protected function validateConfig(): void
     {
         $default = config('sms.default');
-        $recognizedProviders = ['advanta', 'africastalking', 'at', 'onfon', 'nexmo', 'twilio'];
+        $recognizedProviders = ['advanta', 'africastalking', 'at', 'onfon', 'textsms', 'nexmo', 'twilio'];
 
         if ($default && ! in_array($default, $recognizedProviders, true)) {
             Log::warning("SMS: Unrecognized default provider '{$default}'. Recognized providers: ".implode(', ', $recognizedProviders));

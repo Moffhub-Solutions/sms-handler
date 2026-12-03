@@ -37,6 +37,15 @@ return [
             'rate_limit' => env('ONFON_RATE_LIMIT'),
             'per_segment_cost' => env('ONFON_PER_SEGMENT_COST', 0.0),
         ],
+        'textsms' => [
+            'api_key' => env('TEXTSMS_API_KEY'),
+            'partner_id' => env('TEXTSMS_PARTNER_ID'),
+            'short_code' => env('TEXTSMS_SHORT_CODE'),
+            'base_url' => env('TEXTSMS_BASE_URL', 'https://sms.textsms.co.ke'),
+            'fallback' => env('TEXTSMS_FALLBACK_PROVIDER'),
+            'rate_limit' => env('TEXTSMS_RATE_LIMIT'),
+            'per_segment_cost' => env('TEXTSMS_PER_SEGMENT_COST', 0.0),
+        ],
         'nexmo' => [
             'key' => env('NEXMO_KEY'),
             'secret' => env('NEXMO_SECRET'),

@@ -6,7 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [v0.0.17] - 2026-12-03
+
 ### Added
+- TextSMS (textsms.co.ke) provider: single, bulk (chunks of 20), native scheduled sends via `timeToSend`, delivery status polling and balance lookup
 - Phone number validation wired into the send pipeline
 - Message length validation before dispatch
 - Webhook signature validation middleware (per-provider HMAC verification)

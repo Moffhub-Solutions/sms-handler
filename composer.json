@@ -1,6 +1,6 @@
 {
     "name": "moffhub/sms-handler",
-    "description": "Unified SMS gateway for Laravel with multi-provider support (Advanta, Africa's Talking, Twilio, Nexmo, Onfon). Queue-ready, delivery tracking, fallback chains, templating, and analytics.",
+    "description": "Unified SMS gateway for Laravel with multi-provider support (Advanta, Africa's Talking, Twilio, Nexmo, Onfon, TextSMS). Queue-ready, delivery tracking, fallback chains, templating, and analytics.",
     "type": "library",
     "license": "MIT",
     "keywords": [
@@ -13,6 +13,7 @@
         "africastalking",
         "advanta",
         "onfon",
+        "textsms",
         "bulk-sms",
         "sms-notification",
         "laravel-package",

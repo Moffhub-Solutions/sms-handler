@@ -8,7 +8,7 @@ A simple, unified SMS integration library for Laravel. Send SMS messages through
 ## Features
 
 - [x] Send SMS, Bulk SMS, and Scheduled SMS
-- [x] Multiple provider support (Advanta, Africa's Talking, Twilio, Nexmo, Onfon Media)
+- [x] Multiple provider support (Advanta, Africa's Talking, Twilio, Nexmo, Onfon Media, TextSMS)
 - [x] Custom provider extensibility
 - [x] Automatic fallback provider chain
 - [x] Per-provider rate limiting
@@ -29,6 +29,7 @@ A simple, unified SMS integration library for Laravel. Send SMS messages through
 - **Twilio** - Global SMS provider
 - **Nexmo/Vonage** - Global SMS provider
 - **Onfon Media** - Kenya SMS gateway
+- **TextSMS** - Kenya SMS gateway ([textsms.co.ke](https://textsms.co.ke))
 - **Custom** - Build your own provider
 
 ## Installation
@@ -53,7 +54,7 @@ Add the following to your `.env` file based on your provider:
 
 ```bash
 # Provider selection
-SMS_PROVIDER=at  # Options: advanta, at, onfon, twilio, nexmo
+SMS_PROVIDER=at  # Options: advanta, at, onfon, textsms, twilio, nexmo
 
 # Africa's Talking
 AT_USERNAME=sandbox          # Use 'sandbox' for testing, your app username for production
@@ -82,6 +83,16 @@ ONFON_CLIENT_ID=
 ONFON_FALLBACK_PROVIDER=
 ONFON_RATE_LIMIT=
 ONFON_PER_SEGMENT_COST=
+
+# TextSMS (textsms.co.ke): API key and partner ID come from
+# "GET API KEY & PARTNER ID" in the TextSMS dashboard
+TEXTSMS_API_KEY=
+TEXTSMS_PARTNER_ID=
+TEXTSMS_SHORT_CODE=          # Your registered sender ID
+TEXTSMS_BASE_URL=https://sms.textsms.co.ke
+TEXTSMS_FALLBACK_PROVIDER=
+TEXTSMS_RATE_LIMIT=
+TEXTSMS_PER_SEGMENT_COST=
 
 # Nexmo/Vonage
 NEXMO_KEY=

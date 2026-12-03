@@ -643,6 +643,7 @@ class SmsService
             str_contains($providerClass, 'Advanta') => 'advanta',
             str_contains($providerClass, 'AfricasTalking') => 'africastalking',
             str_contains($providerClass, 'Onfon') => 'onfon',
+            str_contains($providerClass, 'TextSms') => 'textsms',
             str_contains($providerClass, 'Nexmo') => 'nexmo',
             str_contains($providerClass, 'Twilio') => 'twilio',
             default => null,

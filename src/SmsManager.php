@@ -10,6 +10,7 @@ use Moffhub\SmsHandler\Providers\AdvantaProvider;
 use Moffhub\SmsHandler\Providers\AfricasTalkingProvider;
 use Moffhub\SmsHandler\Providers\NexmoProvider;
 use Moffhub\SmsHandler\Providers\OnfonMediaProvider;
+use Moffhub\SmsHandler\Providers\TextSmsProvider;
 use Moffhub\SmsHandler\Providers\TwilioProvider;
 
 class SmsManager extends Manager
@@ -56,6 +57,16 @@ class SmsManager extends Manager
         );
     }
 
+    public function createTextsmsDriver(): TextSmsProvider
+    {
+        return new TextSmsProvider(
+            apiKey: (string) $this->app['config']['sms.providers.textsms.api_key'],
+            partnerId: (string) $this->app['config']['sms.providers.textsms.partner_id'],
+            shortCode: (string) $this->app['config']['sms.providers.textsms.short_code'],
+            baseUrl: $this->app['config']['sms.providers.textsms.base_url'] ?? null,
+        );
+    }
+
     public function createNexmoDriver(): NexmoProvider
     {
         return new NexmoProvider(
@@ -94,6 +105,7 @@ class SmsManager extends Manager
             'advanta',
             'africastalking',
             'onfon',
+            'textsms',
             'nexmo',
             'twilio',
         ];
@@ -117,6 +129,7 @@ class SmsManager extends Manager
             'advanta' => ! empty($config['api_key']) && ! empty($config['api_url']),
             'africastalking' => ! empty($config['api_key']),
             'onfon' => ! empty($config['api_key']) && ! empty($config['api_url']),
+            'textsms' => ! empty($config['api_key']) && ! empty($config['partner_id']) && ! empty($config['short_code']),
             'nexmo' => ! empty($config['key']) && ! empty($config['secret']),
             'twilio' => ! empty($config['account_sid']) && ! empty($config['auth_token']),
             default => false,
